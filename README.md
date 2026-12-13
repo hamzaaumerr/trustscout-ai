@@ -1,103 +1,431 @@
-# TrustScout AI
+# 🛡️ TrustScout AI
 
-> **Autonomous Website Trust, Legitimacy & Regulatory Compliance Auditor**  
-> *Built for the Agents at Work: 24-Hour AI Hackathon with Olostep*
+### AI-Powered Website Trust & Credibility Auditor
 
----
+**TrustScout AI** is an AI-powered website trust and credibility assessment tool that combines **Olostep web research** with **NVIDIA NIM** to evaluate the trust signals of e-commerce stores, B2B SaaS platforms and transactional websites.
 
-## Overview
+It automates preliminary website research by analyzing company identity, legal policies, payment security signals, external reputation, and contact accessibility. The result is a structured 0–100 Five-Pillar Trust Scorecard with an executive summary, potential risk indicators, positive trust signals, recommendations and source references.
 
-**TrustScout AI** is an autonomous multi-agent intelligence platform designed to evaluate the credibility, security, legal compliance and external reputation of any e-commerce store, B2B SaaS platform or transactional website in seconds. 
-
-Powered by **Olostep's high-speed web crawling & search infrastructure** and **NVIDIA NIM's deterministic LLM reasoning**, TrustScout eliminates manual vendor due diligence, protects consumers from fraudulent online merchants and provides institutional grade risk telemetry.
+Built solo in 24 hours for **Agents at Work**, the AI hackathon powered by [Olostep](https://www.olostep.com/) and hosted by [Dev Weekends](https://www.linkedin.com/company/devweekends/).
 
 ---
 
-## Key Features
+## 🚀 Live Demo
 
-1. **Brand-Aware Autonomous Planning**: Intelligently extracts the brand identity and context from the target homepage to formulate tailored investigation strategies and targeted search queries.
-2. **Intelligent Parallel Web Traversal**: Automatically discovers and concurrently scrapes critical trust and compliance pages (Homepage, About Us, Contact Sales, Privacy Policy, Terms of Service) using Olostep's async infrastructure—handling custom URL variations seamlessly without 404 penalties.
-3. **Multi-Source External Sentiment Discovery**: Queries external reputation telemetry (Trustpilot, Better Business Bureau, independent reviews) in parallel via Olostep search to verify real customer sentiment.
-4. **5-Pillar Zero-Hallucination Scorecard**: Evaluates Transparency & Identity, Legal Compliance, Payment Security, Social Proof and Contact Accessibility on a 0–100 scale backed by verifiable Olostep source citations.
+**Try TrustScout AI:** [https://trustscout-ai.streamlit.app/](https://trustscout-ai.streamlit.app/)
 
 ---
 
-## Architecture & Technology Stack
+## 🎯 The Problem
 
-* **Web Infrastructure**: Olostep Python SDK (`AsyncOlostep`) for high-speed markdown extraction, subpage mapping, and live web search.
-* **AI & Reasoning**: NVIDIA NIM (`meta/llama-3.3-70b-instruct`) via OpenAI-compatible client for zero-hallucination structured synthesis.
-* **Frontend**: Streamlit for a clean, professional, enterprise-grade executive interface with live audit telemetry terminal.
-* **Core Logic**: Asynchronous parallel processing (`asyncio.gather`) for lightning-fast execution (~3–5 seconds per audit).
+Evaluating an unfamiliar online business before making a purchase, onboarding a vendor or entering a business relationship often requires manually researching information from multiple sources.
+
+Important trust signals are scattered across different website pages and external platforms, including:
+
+- Company identity, ownership and business information.
+- Privacy policies, terms of service and refund policies.
+- Website security and payment related information.
+- Customer reviews and external reputation.
+- Customer support channels and contact information.
+
+This research can be time consuming and difficult to organize.
+
+**TrustScout AI addresses this problem by automating the initial research process and consolidating publicly available website and external information into a structured trust assessment.**
+
+## ✨ Key Features
+
+### 1. Brand-Aware Investigation Planning
+
+Scrapes the target website's homepage to extract brand identity and context. NVIDIA NIM uses this information to generate relevant internal website paths and external reputation search queries.
+
+### 2. Parallel Website Research
+
+Scrapes candidate trust and compliance pages concurrently using Python's asynchronous processing capabilities.
+
+Investigated pages may include:
+
+- About Us / Company
+- Contact / Contact Sales
+- Support / Help
+- Privacy Policy
+- Terms of Service
+- Refund Policy
+
+The application combines AI-generated paths with common URL variations to improve its coverage of relevant website information.
+
+### 3. External Reputation Research
+
+Uses Olostep Search to gather external information related to the target brand.
+
+Search queries can investigate:
+
+- Customer reviews and feedback.
+- Trustpilot presence.
+- Better Business Bureau (BBB) references.
+- Brand legitimacy and potential scam-related reports.
+
+### 4. Five-Pillar AI Trust Scorecard
+
+Evaluates the target website across five trust-related categories, with each pillar assessed on a 0–20 scale and an overall score out of 100.
+
+### 5. Structured AI-Generated Audit Report
+
+Generates an organized report containing:
+
+- Company name and overall trust score.
+- Letter grade.
+- Executive summary.
+- Five-pillar evaluation and individual scores.
+- Potential risk indicators.
+- Positive trust signals.
+- Strategic recommendations.
+- Source references for further review.
+
+### 6. Interactive Streamlit Dashboard
+
+Provides a user-friendly interface with API key configuration, NVIDIA NIM model selection, audit execution logs and a structured results dashboard.
 
 ---
 
-## Project Structure
+## 📊 Five-Pillar Trust Assessment
+
+TrustScout AI evaluates websites across the following five pillars:
+
+| Pillar | Assessment Criteria | Score |
+|---|---|---:|
+| Transparency & Identity | Company identity, business information, founders and physical address. | 0–20 |
+| Legal & Compliance | Availability of privacy policies, terms of service and other legal information. | 0–20 |
+| Payment & Security | HTTPS and publicly visible secure payment-related signals. | 0–20 |
+| Social Proof & External Reputation | Customer reviews, Trustpilot, BBB and external reputation signals. | 0–20 |
+| Contact Accessibility | Availability of support email, phone number, contact forms and customer support information. | 0–20 |
+| **Overall Trust Score** | **Combined five-pillar assessment generated by the AI model.** | **0–100** |
+
+The LLM is prompted to evaluate each pillar independently and produce an overall score and corresponding letter grade.
+
+The scores are AI-generated assessments based on the information collected during the investigation, rather than independently calibrated or deterministic measurements.
+
+---
+
+## ⚙️ How It Works
+
+TrustScout AI follows a multi-stage agentic workflow combining Olostep's web research infrastructure, NVIDIA NIM and asynchronous Python processing.
+
+### Investigation Workflow
+
+**Step 1: Homepage Scraping**
+
+The user submits a website URL. TrustScout AI uses Olostep's `scrapes.create` endpoint to retrieve the homepage content in Markdown format.
+
+The homepage content provides initial brand identity and context for the investigation.
+
+**Step 2: AI-Powered Investigation Planning**
+
+The homepage content and target URL are passed to NVIDIA NIM.
+
+The planning stage generates a structured investigation plan containing:
+
+- Company domain and brand context.
+- Relevant internal website paths.
+- Brand-aware external reputation search queries.
+- Investigation strategy.
+
+If AI planning fails, the application falls back to predefined website paths and domain-based search queries.
+
+**Step 3: Parallel Internal Website Scraping**
+
+The application combines AI-generated website paths with predefined common URL variations.
+
+It then uses Python's `asyncio.gather` to execute multiple Olostep scraping requests concurrently.
+
+Successfully retrieved pages are collected for the trust assessment.
+
+**Step 4: Parallel External Reputation Searches**
+
+The generated external search queries are processed concurrently using Olostep's `searches.create` endpoint.
+
+Markdown scraping options are enabled to retrieve useful search-result content alongside source information.
+
+The application collects external search results for further analysis.
+
+**Step 5: NVIDIA NIM Trust Analysis**
+
+The collected homepage, internal website pages and external search results are provided to NVIDIA NIM.
+
+The analysis stage generates a structured JSON response containing:
+
+- Overall trust score and letter grade.
+- Five individual pillar scores and explanations.
+- Executive summary.
+- Potential risk indicators.
+- Positive trust signals.
+- Recommendations.
+- Source references.
+
+**Step 6: Final Audit Report**
+
+The generated report is displayed through the Streamlit dashboard, allowing users to review the website's trust signals and investigate the available source links.
+
+---
+
+## 🔌 Olostep Integration
+
+Olostep powers TrustScout AI's website data collection and external research capabilities.
+
+The project uses the **Olostep Python SDK (`AsyncOlostep`)** through a dedicated client wrapper.
+
+### Olostep Endpoints Used
+
+| Endpoint | Purpose | Implementation |
+|---|---|---|
+| Scrape | Extract homepage and candidate internal page content. | `scrapes.create` |
+| Search | Retrieve external brand reputation and review-related search results. | `searches.create` |
+
+### 1. Scrape Endpoint
+
+The `scrapes.create` endpoint is used to retrieve Markdown content from the target homepage and candidate internal pages.
+
+Example implementation:
+
+```python
+result = await self.client.scrapes.create(url=url)
+```
+
+The retrieved content is used to identify company information, legal policies, contact details and other relevant trust signals.
+
+### 2. Search Endpoint
+
+The `searches.create` endpoint retrieves external search results with Markdown scraping enabled.
+
+Example implementation:
+
+```python
+result = await self.client.searches.create(
+    query=query,
+    scrape_options={"formats": ["markdown"]}
+)
+```
+
+The returned results provide additional information about the target brand from external sources.
+
+### 3. Asynchronous Processing
+
+TrustScout AI uses Python's `asyncio.gather` to execute multiple scraping requests and external searches concurrently.
+
+This reduces the need to process every research request sequentially.
+
+**Active Olostep integration:** Scrape and Search.
+
+The current audit workflow does not invoke the dedicated Crawl, Map, Answer or Batch endpoints.
+
+---
+
+## 🧠 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic and workflow orchestration. |
+| Streamlit | Interactive web application and audit dashboard. |
+| Olostep Python SDK | Homepage scraping, internal page scraping and external web searches. |
+| NVIDIA NIM | AI-powered investigation planning and trust analysis. |
+| OpenAI Python SDK | OpenAI-compatible communication with NVIDIA NIM. |
+| asyncio | Asynchronous execution and concurrent research requests. |
+| python-dotenv | Environment variable configuration. |
+| Dataclasses | Shared agent state and structured audit report models. |
+
+### NVIDIA NIM Model Configuration
+
+TrustScout AI connects to NVIDIA NIM through its OpenAI-compatible API endpoint:
+
+```text
+https://integrate.api.nvidia.com/v1
+```
+
+The application dynamically retrieves available chat models and allows users to select a model from the Streamlit sidebar.
+
+Available chat models can be selected depending on NVIDIA NIM API availability.
+
+---
+
+## 📁 Project Structure
 
 ```text
 trustscout-ai/
-├── app.py                # Streamlit executive frontend
-├── requirements.txt      # Python dependencies
-├── .gitignore            # Git exclusion rules
+│
+├── app.py
+│
+├── requirements.txt
+│
+├── .gitignore
+│
+├── README.md
+│
 └── trustscout/
+    │
     ├── __init__.py
-    ├── config.py         # Environment configuration
+    │
+    ├── config.py
+    │
     ├── agents/
-    │   ├── graph.py      # Asynchronous parallel agent orchestration
-    │   ├── planning_node.py # Brand-aware planning and search formulation
-    │   ├── trust_node.py # NVIDIA NIM scoring and citation synthesis
-    │   └── state.py      # Pydantic state models & audit report schema
+    │   │
+    │   ├── graph.py
+    │   │
+    │   ├── planning_node.py
+    │   │
+    │   ├── trust_node.py
+    │   │
+    │   └── state.py
+    │
     ├── tools/
-    │   └── olostep_client.py # Olostep SDK integration wrapper
+    │   │
+    │   └── olostep_client.py
+    │
     └── utils/
-        └── nvidia_models.py # Dynamic NVIDIA NIM model loader
+        │
+        └── nvidia_models.py
 ```
+
+### Core Components
+
+| File | Responsibility |
+|---|---|
+| `app.py` | Streamlit frontend, API key configuration, model selection, audit execution, and report visualization. |
+| `config.py` | Loads API keys and environment variables. |
+| `agents/graph.py` | Orchestrates the complete asynchronous trust audit workflow. |
+| `agents/planning_node.py` | Generates brand-aware investigation plans using NVIDIA NIM. |
+| `agents/trust_node.py` | Analyzes collected information and generates the final trust assessment. |
+| `agents/state.py` | Defines `AgentState` and `TrustReport` using Python dataclasses. |
+| `tools/olostep_client.py` | Provides the asynchronous Olostep scraping and search integration. |
+| `utils/nvidia_models.py` | Configures the NVIDIA NIM client and retrieves available chat models. |
+| `requirements.txt` | Lists Python dependencies. |
 
 ---
 
-## Quick Start Guide
+## 🛠️ Installation & Setup
 
-### 1. Prerequisites
-* Python 3.10+
-* Olostep API Key ([Get one here](https://www.olostep.com/))
-* NVIDIA API Key ([Get one here](https://build.nvidia.com/))
+Follow these instructions to run TrustScout AI locally.
 
-### 2. Installation
-Clone the repository and install dependencies:
+### Prerequisites
+
+Make sure you have:
+
+- Python 3.10 or later.
+- An Olostep API key.
+- An NVIDIA API key with access to NVIDIA NIM chat models.
+- Git installed on your system.
+
+Get your API keys:
+
+- **Olostep:** https://www.olostep.com/
+- **NVIDIA NIM:** https://build.nvidia.com/
+
+### 1. Clone the Repository
+
 ```bash
-git clone https://github.com/your-username/trustscout-ai.git
+git clone https://github.com/hamzaaumerr/trustscout-ai.git
+
 cd trustscout-ai
+```
 
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
+```
 
+Activate the environment.
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configuration
-Create a `.env` file in the root directory:
+### 4. Configure API Keys
+
+Create a `.env` file in the root directory of the project:
+
 ```env
 OLOSTEP_API_KEY=your_olostep_api_key_here
+
 NVIDIA_API_KEY=your_nvidia_api_key_here
 ```
 
-### 4. Running the Application
-Launch the Streamlit dashboard:
+Alternatively, you can enter both API keys directly through the Streamlit application's sidebar.
+
+**Important:** Never upload your API keys or `.env` file to a public GitHub repository.
+
+### 5. Run the Application
+
+Start the Streamlit application:
+
 ```bash
 streamlit run app.py
 ```
 
----
+The application will be available at:
 
-## Use Cases
-
-* **E-Commerce Risk & Fraud Prevention**: Instantly audit unknown Shopify or WooCommerce stores before purchasing or onboarding as a merchant.
-* **B2B Vendor Due Diligence**: Accelerate corporate legal and procurement reviews by automatically verifying vendor compliance, privacy policies, and headquarters presence.
-* **M&A Target Auditing**: Private equity firms and investors can rapidly assess digital asset transparency and external reputation.
+```text
+http://localhost:8501
+```
 
 ---
 
-## License
-Licensed under the MIT License. Built with Olostep and NVIDIA NIM.
+## 💻 How to Use
+
+1. Launch TrustScout AI using Streamlit.
+2. Enter your Olostep API key in the sidebar.
+3. Enter your NVIDIA API key.
+4. Select an available NVIDIA NIM model.
+5. Enter the target website URL.
+6. Click **Run Audit**.
+7. Monitor the research and analysis progress.
+8. Review the generated trust scorecard and audit report.
+
+### Report Overview
+
+The final report presents:
+
+- Organization name.
+- Overall trust score (0–100).
+- Letter grade.
+- Number of listed sources.
+- Executive summary.
+- Identified risk indicators.
+- Positive trust signals.
+- Individual five-pillar scores.
+- Strategic recommendations.
+- Source references and links.
+
+---
+
+## 🎯 Potential Use Cases
+
+### E-Commerce Trust Assessment
+
+Research unfamiliar online stores and review available business identity, legal policies, payment-related information and external reputation before purchasing.
+
+### B2B Vendor Due Diligence
+
+Assist preliminary vendor research by consolidating publicly available company information, legal-policy signals, customer reviews and contact details.
+
+### SaaS Platform Evaluation
+
+Assess publicly visible trust signals of unfamiliar software platforms before entering business relationships or sharing information.
+
+### Online Business Research
+
+Support initial research into transactional websites and potential business partners by organizing relevant public information into a structured report.
+
+---
