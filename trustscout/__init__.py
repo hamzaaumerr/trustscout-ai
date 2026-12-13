@@ -1,0 +1,1 @@
+"""TrustScout AI package."""
