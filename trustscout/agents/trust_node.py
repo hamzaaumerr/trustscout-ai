@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Any
 from openai import OpenAI
 from trustscout.agents.state import TrustReport
@@ -43,6 +44,21 @@ Return valid JSON matching this exact structure:
 Return ONLY valid JSON.
 """
 
+def parse_json_response(content: str) -> dict[str, Any]:
+    content = content.strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\n?", "", content)
+        content = re.sub(r"\n?```$", "", content)
+        content = content.strip()
+    try:
+        return json.loads(content)
+    except Exception:
+        start = content.find("{")
+        end = content.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(content[start:end+1])
+        raise
+
 def analyze_trust_nvidia(
     url: str,
     plan: dict[str, Any],
@@ -81,17 +97,28 @@ def analyze_trust_nvidia(
         search_content=search_text or "None"
     )
 
-    response = client.chat.completions.create(
-        model=model,
-        messages=[
-            {"role": "system", "content": "Output valid JSON only."},
-            {"role": "user", "content": prompt}
-        ],
-        temperature=0.1,
-        response_format={"type": "json_object"}
-    )
-
-    data = json.loads(response.choices[0].message.content)
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": "Output valid JSON only."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.1,
+            response_format={"type": "json_object"}
+        )
+        data = parse_json_response(response.choices[0].message.content)
+    except Exception as e_rf:
+        # Fallback without response_format if model returns 400 error
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": "Output valid JSON only. No markdown formatting if possible."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.1
+        )
+        data = parse_json_response(response.choices[0].message.content)
 
     seen = set()
     unique_sources = []
